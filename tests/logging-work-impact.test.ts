@@ -280,7 +280,7 @@ function handoffFixture() {
 it('shows only a confirmed same-obligation handoff as Warning through the Logging adapter without rewriting retained events', () => {
   const fixture = handoffFixture()
   const { journal, successor, event, impact, append } = fixture
-  const logs = new DiagnosticStore(':memory:')
+  const logs = new DiagnosticStore(':memory:', undefined, () => at + 10_000)
   try {
     logs.append([event])
     expect(loggingSeverity(event, impact())).toBe('error') // Intent alone has no successor.
